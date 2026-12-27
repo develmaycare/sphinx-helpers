@@ -6,8 +6,10 @@ Helpers specific to Django.
 import inspect
 # noinspection PyUnresolvedReferences
 from django.utils.html import strip_tags
-# noinspection PyUnresolvedReferences
-from django.utils.encoding import force_text
+try:
+    from django.utils.encoding import force_text
+except ImportError:  # Django 4.0 removed force_text.
+    from django.utils.encoding import force_str as force_text
 
 __all__ = (
     "process_help_text",
@@ -24,10 +26,10 @@ def process_help_text(app, what, name, obj, options, lines):
 
     .. code-block:: py
 
-        from sphinx_helpers import process_docstring
+        from sphinx_helpers import process_help_text
 
         def setup(app):
-            app.connect("autodoc-process-docstring", process_docstring)
+            app.connect("autodoc-process-docstring", process_help_text)
 
     """
 
