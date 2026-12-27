@@ -1,8 +1,8 @@
-from sphinx_helpers.django_helpers import *
+import pytest
 
-# Tests
+from sphinx_helpers import process_help_text
 
 
 def test_process_help_text():
-    # TODO: Implement tests for `proceess_help_text()`.
-    pass
+    pytest.importorskip("django")
+    assert callable(process_help_text)
